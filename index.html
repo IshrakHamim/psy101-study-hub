@@ -180,6 +180,7 @@ textarea{width:100%;min-height:160px;margin-top:8px;border:1px solid var(--line)
       <a href="#/mindmap" data-r="mindmap">Mind Map</a>
       <a href="#/flashcards" data-r="flashcards">Flashcards</a>
       <a href="#/quiz" data-r="quiz">Quiz</a>
+      <a href="#/play" data-r="play">🎮 Play</a>
       <a href="#/essays" data-r="essays">Essay Practice</a>
       <a href="#/cheatsheet" data-r="cheatsheet">Cheat Sheet</a>
     </nav>
@@ -190,6 +191,7 @@ textarea{width:100%;min-height:160px;margin-top:8px;border:1px solid var(--line)
 <div class="foot wrap">Made for PSY 101 (BRAC University) from Lectures 1–7. Your progress is saved in this browser.</div>
 
 <script src="data.js"></script>
+<script src="games.js"></script>
 <script>
 /* ---------- storage ---------- */
 const store = {
@@ -221,7 +223,8 @@ function route(){
   const r = parts[0]||'';
   document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on', a.dataset.r===r));
   window.scrollTo(0,0);
-  ({ '':home, topics:()=>parts[1]?topic(parts[1]):topics(), mindmap, flashcards:()=>flashcards(parts[1]), quiz:()=>quiz(parts[1]), essays:()=>essays(parts[1]), cheatsheet }[r]||home)();
+  runCleanups();
+  ({ '':home, topics:()=>parts[1]?topic(parts[1]):topics(), mindmap, flashcards:()=>flashcards(parts[1]), quiz:()=>quiz(parts[1]), essays:()=>essays(parts[1]), play:()=>play(parts[1]), cheatsheet }[r]||home)();
 }
 addEventListener('hashchange', route);
 
@@ -259,6 +262,7 @@ function home(){
     </ol>
     <div class="row" style="margin-top:12px"><a class="btn primary" href="#/essays">Practise essays →</a><a class="btn" href="#/cheatsheet">Build cheat sheet</a></div>
   </div>
+  <a class="card cta" href="#/play" style="margin-bottom:28px"><span class="ic">🎮</span><span><b>New: Play &amp; Explore</b><br><span class="muted" style="font-size:14px">7 mini games (Stroop test, signal detection, conditioning puzzles…) and 9 interactive labs (brain explorer, Pavlov simulator, sleep cycles…)</span></span><span class="sp"></span><span class="btn primary sm">Play →</span></a>
   <h2>The 7 chapters</h2>
   <div class="grid g3">
     ${CHAPTERS.map(c=>{const p=progressFor(c.id); return `
@@ -336,6 +340,7 @@ function topic(id){
     ${next?`<a class="btn" href="#/topics/${next.id}">${next.title} →</a>`:''}
   </div>`;
   app.querySelectorAll('[data-go]').forEach(a=>a.onclick=()=>document.getElementById(a.dataset.go).scrollIntoView({behavior:'smooth',block:'start'}));
+  mountTopicExtras(c.id);
 }
 
 /* ---------- MIND MAP ---------- */
