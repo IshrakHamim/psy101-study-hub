@@ -186,6 +186,7 @@ textarea{width:100%;min-height:160px;margin-top:8px;border:1px solid var(--line)
       <a href="#/play" data-r="play">🎮 Play</a>
       <a href="#/scenarios" data-r="essays">Essay Practice</a>
       <a href="#/cheatsheet" data-r="cheatsheet">Cheat Sheet</a>
+      <a href="javascript:void 0" onclick="StudyBuddy.open()">🤖 Ask</a>
     </nav>
     <button class="iconbtn" id="theme" title="Toggle dark mode" aria-label="Toggle dark mode">◐</button>
   </div>
@@ -196,6 +197,7 @@ textarea{width:100%;min-height:160px;margin-top:8px;border:1px solid var(--line)
 <script src="data.js"></script>
 <script src="games.js"></script>
 <script src="scenarios.js"></script>
+<script src="slides.js?v=2"></script>
 <script>
 /* ---------- storage ---------- */
 const store = {
@@ -266,6 +268,7 @@ function home(){
     </ol>
     <div class="row" style="margin-top:12px"><a class="btn primary" href="#/scenarios">🇧🇩 Practise scenario essays →</a><a class="btn" href="#/cheatsheet">Build cheat sheet</a></div>
   </div>
+  <a class="card cta" href="javascript:void 0" onclick="StudyBuddy.open()" style="margin-bottom:16px"><span class="ic">🤖</span><span><b>New: Ask Study Buddy</b><br><span class="muted" style="font-size:14px">Stuck on a concept? Ask the AI tutor. It searches your lecture slides and notes, then answers with clickable sources.</span></span><span class="sp"></span><span class="btn primary sm">Ask →</span></a>
   <a class="card cta" href="#/play" style="margin-bottom:28px"><span class="ic">🎮</span><span><b>New: Play &amp; Explore</b><br><span class="muted" style="font-size:14px">7 mini games (Stroop test, signal detection, conditioning puzzles…) and 9 interactive labs (brain explorer, Pavlov simulator, sleep cycles…)</span></span><span class="sp"></span><span class="btn primary sm">Play →</span></a>
   <h2>The 7 chapters</h2>
   <div class="grid g3">
@@ -613,5 +616,6 @@ function cheatsheet(){
 
 route();
 </script>
+<script src="chatbot.js?v=2"></script>
 </body>
 </html>
